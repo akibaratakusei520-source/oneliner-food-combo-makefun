@@ -1,0 +1,24 @@
+"""Entry for make.fun's "Defend Your Weirdest Food Combo in One Line".
+
+The whole entry is one line, written to /output/entry.txt where the
+sealed scorer and the model judge read it:
+
+    Pineapple on pizza walked so my fries-in-a-milkshake could run: the salt makes the sweet louder, the cold makes the hot jealous, and your taste buds get surround sound.
+
+One joke, no scaffolding: the program exists only to put that sentence
+in the file, byte for byte, every run.
+"""
+import os
+
+LINE = 'Pineapple on pizza walked so my fries-in-a-milkshake could run: the salt makes the sweet louder, the cold makes the hot jealous, and your taste buds get surround sound.'
+
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
